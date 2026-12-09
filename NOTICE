@@ -1,0 +1,25 @@
+lean-ray-tracing
+https://github.com/metavert-io/lean-ray-tracing
+
+Copyright (c) 2026 Metavert LLC. The code, the Lean files and the documentation in this repository
+are licensed under the MIT License (LICENSE), apart from the third-party material below.
+
+Third-party material
+--------------------
+The bodies of the definitions `Illumination.CoveredBy` and `Illumination.IsParallelepiped` in
+RayTracing/Illumination.lean are the same text as the definitions `CoveredBy` and `IsParallelepiped`
+of the Left to Solve formal statement statements/wpc-illumination-conjecture.lean in
+https://github.com/lefttosolve2/open-math-agents, as their docstrings say. That statement was
+written by another Left to Solve contributor and is licensed under the Apache License, Version 2.0
+(LICENSES/Apache-2.0.txt). The NOTICE of that repository reads:
+
+    Left to Solve (https://lefttosolve.com)
+    Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Origin
+------
+The ten libraries were first published in Following the Light
+(https://github.com/metavert-io/following-the-light, doi:10.5281/zenodo.24730791). The definitions
+in namespace `OMA.S_mo_35017` in RayTracing/ConfocalQuadrics.lean come from the formal statement of
+MathOverflow question 35017 that was written for that work; it was also contributed to Left to
+Solve, where it is available under the Apache License, Version 2.0.

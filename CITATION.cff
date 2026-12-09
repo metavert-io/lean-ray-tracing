@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use these libraries, please cite them as below."
+type: software
+title: "lean-ray-tracing: Lean 4 libraries for ray tracing and geometry"
+version: 1.0.0
+date-released: 2026-12-09
+# TODO(release-day): once Zenodo has minted the DOI, add it on the next line as
+# "doi: 10.5281/zenodo.NNNNNNNN", and check that date-released is the day of the GitHub release.
+license: MIT
+repository-code: "https://github.com/metavert-io/lean-ray-tracing"
+url: "https://metavert-io.github.io/lean-ray-tracing/"
+authors:
+  - family-names: Radoff
+    given-names: Jon
+abstract: >-
+  Ten Lean 4 libraries for ray tracing and the geometry around it, built on Mathlib and accepted by
+  the Lean kernel with only the standard axioms: rays, first hits and visibility, a pinhole camera
+  and the Möller-Trumbore ray-triangle test with a correctness theorem; mirrors, billiard unfolding,
+  Rodrigues' formula and unit quaternions onto SO(3); straight-line plane drawings and geodesic
+  drawings on the sphere without the Jordan curve theorem (Euler's bound, K5 and K3,3, labelled
+  great-circle arrangements); Snell's law in vector form, Fermat's principle, layered and step media;
+  confocal quadrics, Chasles' theorem and the Jacobi-Darboux system; Schmidt's lower bound for the
+  discrepancy of points in the unit square and Halton's upper bound; illumination, covering by
+  smaller homothets and Levi's planar theorem; and solid angles: lunes, Girard's theorem, the Van
+  Oosterom-Strackee formula and sharp bounds for the vertex solid angles of a simplex in every
+  dimension. 18,800 lines, pinned to Lean v4.33.1 and Mathlib v4.33.1, with API documentation and
+  CI that rebuilds everything and audits the axioms of the headline theorems. The libraries were
+  first published in Following the Light.
+keywords:
+  - ray tracing
+  - ray casting
+  - computational geometry
+  - refraction
+  - spherical geometry
+  - planar graphs
+  - confocal quadrics
+  - discrepancy
+  - quasi-Monte Carlo
+  - illumination
+  - solid angle
+  - Girard's theorem
+  - formal verification
+  - Lean 4
+  - Mathlib
+references:
+  - type: software
+    title: "Following the Light: machine-checked proofs of eight ray-tracing and 3D geometry problems"
+    authors:
+      - family-names: Radoff
+        given-names: Jon
+    version: 1.1.0
+    year: 2026
+    doi: 10.5281/zenodo.24730791
+    repository-code: "https://github.com/metavert-io/following-the-light"

@@ -1,0 +1,52 @@
+# lean-ray-tracing: Lean 4 libraries for ray tracing and the geometry around it.
+#
+# Pinned to Lean v4.33.1 and Mathlib v4.33.1 (commit 0df444a360eaa60ab8c11dca51a86af692955474), the versions
+# the libraries were written and checked with. lake-manifest.json locks every dependency.
+
+name = "lean_ray_tracing"
+version = "1.0.0"
+description = "Lean 4 libraries for ray tracing and geometry: rays and first hits, refraction, rigid motions, plane and spherical drawings, confocal quadrics, discrepancy and Halton points, illumination, solid angles."
+keywords = [
+  "math",
+  "geometry",
+  "ray-tracing",
+  "computational-geometry",
+  "refraction",
+  "spherical-geometry",
+  "discrepancy",
+  "quasi-monte-carlo",
+  "solid-angle",
+  "formal-verification",
+]
+homepage = "https://metavert-io.github.io/lean-ray-tracing/"
+license = "MIT"
+licenseFiles = ["LICENSE", "NOTICE", "LICENSES/Apache-2.0.txt"]
+defaultTargets = ["RayTracing"]
+
+# Lean's own defaults, written out: the libraries were compiled with them.
+[leanOptions]
+autoImplicit = true
+relaxedAutoImplicit = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+# One library. `import RayTracing` imports all ten modules; each module is also a root of its own, so
+# `import RayTracing.Rays` (or any other one) imports a single toolkit. Every module imports Mathlib only.
+[[lean_lib]]
+name = "RayTracing"
+roots = [
+  "RayTracing",
+  "RayTracing.Rays",
+  "RayTracing.RigidMotions",
+  "RayTracing.PlanarGraphs",
+  "RayTracing.SphereGeometry",
+  "RayTracing.Refraction",
+  "RayTracing.ConfocalQuadrics",
+  "RayTracing.Discrepancy",
+  "RayTracing.Halton",
+  "RayTracing.Illumination",
+  "RayTracing.SolidAngle",
+]
