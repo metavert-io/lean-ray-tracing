@@ -11,8 +11,7 @@ Every proof is checked by the Lean kernel using only the standard axioms (`prope
 [![API docs](https://img.shields.io/badge/API%20docs-doc--gen4-blue.svg)](https://metavert-io.github.io/lean-ray-tracing/)
 [![Lean v4.33.1](https://img.shields.io/badge/Lean-v4.33.1-blue.svg)](lean-toolchain)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-<!-- TODO(release-day): add the Zenodo DOI badge here once Zenodo has minted the DOI:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.NNNNNNNN.svg)](https://doi.org/10.5281/zenodo.NNNNNNNN) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028347.svg)](https://doi.org/10.5281/zenodo.25028347)
 
 The libraries were written for [Following the Light](https://github.com/metavert-io/following-the-light), a set of
 machine-checked answers to ray-tracing and 3D-geometry questions from MathOverflow, and are published here as a
@@ -292,17 +291,16 @@ again on every change.
 
 If you use these libraries, please cite them (the same data is in [CITATION.cff](CITATION.cff)):
 
-<!-- TODO(release-day): once Zenodo has minted the DOI, add publisher = {Zenodo} and
-doi = {10.5281/zenodo.NNNNNNNN} to the entry below. -->
-
 ```bibtex
 @software{radoff_lean_ray_tracing_2026,
-  author  = {Radoff, Jon},
-  title   = {lean-ray-tracing: Lean 4 libraries for ray tracing and geometry},
-  year    = {2026},
-  month   = dec,
-  version = {1.0.0},
-  url     = {https://github.com/metavert-io/lean-ray-tracing}
+  author    = {Radoff, Jon},
+  title     = {lean-ray-tracing: Lean 4 libraries for ray tracing and geometry},
+  year      = {2026},
+  month     = dec,
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25028347},
+  url       = {https://github.com/metavert-io/lean-ray-tracing}
 }
 ```
 

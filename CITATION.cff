@@ -4,8 +4,7 @@ type: software
 title: "lean-ray-tracing: Lean 4 libraries for ray tracing and geometry"
 version: 1.0.0
 date-released: 2026-12-09
-# TODO(release-day): once Zenodo has minted the DOI, add it on the next line as
-# "doi: 10.5281/zenodo.NNNNNNNN", and check that date-released is the day of the GitHub release.
+doi: 10.5281/zenodo.25028347
 license: MIT
 repository-code: "https://github.com/metavert-io/lean-ray-tracing"
 url: "https://metavert-io.github.io/lean-ray-tracing/"
