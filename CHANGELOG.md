@@ -3,6 +3,18 @@
 Notable changes to lean-ray-tracing. Version numbers follow [semantic versioning](https://semver.org/): renaming a
 public declaration or changing its statement means a new major version.
 
+## Unreleased
+
+### Fixed
+
+- The docs workflow no longer runs out of memory: `docbuild/apply-doc-gen4-patch.sh` applies doc-gen4's fix for
+  it (in doc-gen4 from v4.37.0-rc1 on) to the pinned doc-gen4 v4.33.1.
+
+### Changed
+
+- The API documentation site has this library's pages only, which GitHub Pages can host; names from Mathlib and
+  Lean link to the official Mathlib documentation (`scripts/prune_docs.py`).
+
 ## 1.0.0 (2026-12-09)
 
 First release, for Lean `v4.33.1` and Mathlib `v4.33.1`.

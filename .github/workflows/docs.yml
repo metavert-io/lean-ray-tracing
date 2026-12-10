@@ -5,7 +5,8 @@
 #
 # docbuild/ is a nested Lake project that requires doc-gen4 and this library (see docbuild/lakefile.toml).
 # doc-gen4 analyzes the library together with everything it imports (Mathlib, Batteries and Lean's core
-# libraries), about 8,700 modules, so a run takes about two hours.
+# libraries), about 8,700 modules, so a run takes about two hours. The published site keeps only the library's
+# own pages: scripts/prune_docs.py links the rest to the official Mathlib documentation.
 
 name: docs
 
@@ -98,6 +99,17 @@ jobs:
           test -f .lake/build/doc/RayTracing/Rays.html
           echo "site: $(du -sh .lake/build/doc | cut -f1), $(find .lake/build/doc -type f | wc -l) files"
           du -sh .lake/build/doc/* | sort -h | tail -n 12
+
+      - name: Keep only this library's pages
+        working-directory: docbuild
+        run: |
+          set -euo pipefail
+          # The site has a page for every module the library imports, more than the 1 GB GitHub Pages allows.
+          # Keep the library's pages and link the rest to the official Mathlib documentation (see the script).
+          python3 ../scripts/prune_docs.py .lake/build/doc
+          test -f .lake/build/doc/RayTracing.html
+          test -f .lake/build/doc/RayTracing/Rays.html
+          echo "published site: $(du -sh .lake/build/doc | cut -f1), $(find .lake/build/doc -type f | wc -l) files"
 
       - uses: actions/configure-pages@v5
 
