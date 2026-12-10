@@ -5,8 +5,6 @@ public declaration or changing its statement means a new major version.
 
 ## 1.0.0 (2026-12-09)
 
-<!-- TODO(release-day): if the GitHub release is not made on 2026-12-09, put its date here and in CITATION.cff. -->
-
 First release, for Lean `v4.33.1` and Mathlib `v4.33.1`.
 
 The ten libraries are the toolkits of [Following the Light](https://github.com/metavert-io/following-the-light)
