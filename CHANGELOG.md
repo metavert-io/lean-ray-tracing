@@ -8,12 +8,16 @@ public declaration or changing its statement means a new major version.
 ### Fixed
 
 - The docs workflow no longer runs out of memory: `docbuild/apply-doc-gen4-patch.sh` applies doc-gen4's fix for
-  it (in doc-gen4 from v4.37.0-rc1 on) to the pinned doc-gen4 v4.33.1.
+  it (in doc-gen4 from v4.37.0-rc1 on) to the pinned doc-gen4 v4.33.1, and `--revert` undoes it before
+  `lake update doc-gen4` moves doc-gen4 to another version. The workflow adds swap space as a margin and reports
+  the most memory in use, also when the build fails.
 
 ### Changed
 
 - The API documentation site has this library's pages only, which GitHub Pages can host; names from Mathlib and
-  Lean link to the official Mathlib documentation (`scripts/prune_docs.py`).
+  Lean link to the official Mathlib documentation. `scripts/prune_docs.py` writes this site to a folder of its own
+  and leaves doc-gen4's output as it is; its tests run with `python3 -I scripts/tests/test_prune_docs.py`.
+- The site is published from `main`, and republished after each release by running the docs workflow on `main`.
 
 ## 1.0.0 (2026-12-09)
 

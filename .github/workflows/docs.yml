@@ -50,9 +50,12 @@ jobs:
             echo "added 8 GB of swap"
           else
             echo "::warning::could not add swap space"
+            # Give the disk space back to the Mathlib cache and the documentation.
+            sudo rm -f /docs.swap
           fi
           echo "$(nproc) CPU threads"
           free -h
+          df -h /
 
       - name: Install elan
         run: |
@@ -79,7 +82,9 @@ jobs:
         working-directory: docbuild
         run: |
           set -euo pipefail
-          # Record the most memory (RAM and swap) in use while doc-gen4 runs.
+          # Record the most memory (RAM and swap) in use while doc-gen4 runs. The sampler writes nothing to the
+          # step's output, and stop_sampler ends it and prints the peak however the build ends (the EXIT trap
+          # covers a failed build): a sampler left running would keep the step from finishing.
           peak_file=$(mktemp)
           echo 0 > "$peak_file"
           (
@@ -89,12 +94,17 @@ jobs:
                 /^SwapFree:/ {sf = $2} END {print int((t - a + st - sf) / 1024)}' /proc/meminfo)
               if [ "$used" -gt "$peak" ]; then peak=$used; echo "$peak" > "$peak_file"; fi
             done
-          ) &
+          ) > /dev/null 2>&1 &
           sampler=$!
+          stop_sampler() {
+            { kill "$sampler" && wait "$sampler"; } 2>/dev/null || true
+            echo "most memory in use (RAM and swap): $(cat "$peak_file") MiB"
+          }
+          trap stop_sampler EXIT
           # Source links point to this commit on GitHub (doc-gen4 reads the `origin` remote).
           lake build RayTracing:docs
-          kill "$sampler" 2>/dev/null || true
-          echo "most memory in use (RAM and swap): $(cat "$peak_file") MiB"
+          trap - EXIT
+          stop_sampler
           test -f .lake/build/doc/RayTracing.html
           test -f .lake/build/doc/RayTracing/Rays.html
           echo "site: $(du -sh .lake/build/doc | cut -f1), $(find .lake/build/doc -type f | wc -l) files"
@@ -105,17 +115,18 @@ jobs:
         run: |
           set -euo pipefail
           # The site has a page for every module the library imports, more than the 1 GB GitHub Pages allows.
-          # Keep the library's pages and link the rest to the official Mathlib documentation (see the script).
-          python3 ../scripts/prune_docs.py .lake/build/doc
-          test -f .lake/build/doc/RayTracing.html
-          test -f .lake/build/doc/RayTracing/Rays.html
-          echo "published site: $(du -sh .lake/build/doc | cut -f1), $(find .lake/build/doc -type f | wc -l) files"
+          # Copy the library's pages to .lake/build/site and link the rest to the official Mathlib documentation
+          # (see the script).
+          python3 ../scripts/prune_docs.py .lake/build/doc .lake/build/site
+          test -f .lake/build/site/RayTracing.html
+          test -f .lake/build/site/RayTracing/Rays.html
+          echo "published site: $(du -sh .lake/build/site | cut -f1), $(find .lake/build/site -type f | wc -l) files"
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docbuild/.lake/build/doc
+          path: docbuild/.lake/build/site
 
   deploy:
     needs: build
