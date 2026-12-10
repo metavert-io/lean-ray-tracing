@@ -1,0 +1,38 @@
+Backport of https://github.com/leanprover/doc-gen4/pull/435 to doc-gen4 v4.33.1 (the tag that
+lake-manifest.json pins), applied by apply-doc-gen4-patch.sh. doc-gen4 has the same change from v4.37.0-rc1 on.
+
+diff --git a/lakefile.lean b/lakefile.lean
+index 98f66b4..636b566 100644
+--- a/lakefile.lean
++++ b/lakefile.lean
+@@ -270,18 +270,18 @@ module_facet docInfo (mod) : FilePath := do
+     depDocJobs.bindM fun _ => do
+       bibPrepassJob.bindM fun _ => do
+         exeJob.bindM fun exeFile => do
+-          modJob.mapM fun _ => do
+-            buildFileUnlessUpToDate' markerFile do
+-              let uriJob ← fetch <| mod.facet `srcUri
+-              let srcUri ← uriJob.await
+-              proc {
+-                cmd := exeFile.toString
+-                args := #["single", "--build", buildDir.toString, mod.name.toString, "api-docs.db", srcUri]
+-                env := ← getAugmentedEnv
+-              }
+-              createParentDirs markerFile
+-              IO.FS.writeFile markerFile ""
+-            return markerFile
++          modJob.bindM fun _ => do
++            let uriJob ← fetch <| mod.facet `srcUri
++            uriJob.mapM fun srcUri => do
++              buildFileUnlessUpToDate' markerFile do
++                proc {
++                  cmd := exeFile.toString
++                  args := #["single", "--build", buildDir.toString, mod.name.toString, "api-docs.db", srcUri]
++                  env := ← getAugmentedEnv
++                }
++                createParentDirs markerFile
++                IO.FS.writeFile markerFile ""
++              return markerFile
+ 
+ /--
+ Populates the database with information for all modules in a library.
