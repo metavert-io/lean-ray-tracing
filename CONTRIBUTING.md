@@ -40,7 +40,10 @@ To work on one library, `lake build +RayTracing.Halton` builds that module alone
 - **Versions.** Lean `v4.33.1` and Mathlib `v4.33.1` (`lean-toolchain`, `lake-manifest.json`). A move to newer
   versions is welcome as a pull request of its own; it also moves the doc-gen4 tag in
   [docbuild/lakefile.toml](docbuild/lakefile.toml) to the new Lean version (then run
-  `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update doc-gen4` in `docbuild/`).
+  `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update doc-gen4` in `docbuild/`). The doc-gen4 patch in `docbuild/` is
+  written for v4.33.1. doc-gen4 v4.37.0 and later have its fix: from there on, delete the patch,
+  `apply-doc-gen4-patch.sh` and the step of the docs workflow that runs it (for a version in between, redo the
+  patch).
 - **Docstrings.** Every definition and theorem that others may use has a docstring that says in words what it
   states; the API documentation is generated from them. Add a line to [CHANGELOG.md](CHANGELOG.md).
 - **Style.** Mathlib's naming conventions and layout as far as practical; please keep new lines to at most 100

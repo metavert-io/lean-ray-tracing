@@ -154,16 +154,19 @@ The [docs workflow](.github/workflows/docs.yml) rebuilds and publishes the site 
 build it yourself, use the nested Lake project in [docbuild/](docbuild/lakefile.toml), as doc-gen4 recommends:
 
 ```bash
-lake exe cache get            # in the repository root, once
+lake exe cache get              # in the repository root, once
 cd docbuild
-lake build RayTracing:docs    # writes docbuild/.lake/build/doc
+bash apply-doc-gen4-patch.sh    # once: backports a doc-gen4 fix, see below
+lake build RayTracing:docs      # writes docbuild/.lake/build/doc
 python3 -m http.server -d .lake/build/doc
 ```
 
 doc-gen4 documents everything the library imports, so besides Lean's core libraries this analyzes about 8,700
-modules of Mathlib and its dependencies: expect one to several hours and a site of about 1.3 GB. Lake runs one
-analysis per CPU thread, each taking 1–5 GB of memory; `LEAN_NUM_THREADS=2 lake build RayTracing:docs` limits it to
-two. In a clone without a git remote named `origin`, set `DOCGEN_SRC=file`.
+modules of Mathlib and its dependencies: expect one to two hours and a site of about 1.3 GB. Lake runs one analysis
+per CPU thread; `LEAN_NUM_THREADS=2 lake build RayTracing:docs` limits it to two. The patch makes that limit hold:
+doc-gen4 v4.33.1 makes Lake start far more analyses at once than there are threads, which exhausts the memory of a
+GitHub runner ([doc-gen4#434](https://github.com/leanprover/doc-gen4/issues/434), fixed upstream from v4.37.0). In a
+clone without a git remote named `origin`, set `DOCGEN_SRC=file`.
 
 ## Building and checking
 

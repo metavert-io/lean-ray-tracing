@@ -5,16 +5,19 @@
 # the Mathlib that ../lake-manifest.json pins.
 #
 #   cd docbuild
+#   bash apply-doc-gen4-patch.sh               # once: backports a doc-gen4 fix (see the script)
 #   lake build RayTracing:docs                 # the site is written to docbuild/.lake/build/doc
 #   python3 -m http.server -d .lake/build/doc  # browse it at http://localhost:8000
 #
-# doc-gen4 documents the library together with everything it imports (Mathlib, Batteries and Lean's core
-# libraries): about 8,700 modules, one to several hours, a site of about 1.3 GB. Lake runs one analysis per
-# CPU thread (1-5 GB of memory each); set LEAN_NUM_THREADS to run fewer at once. Without a git remote named
-# `origin` (a local clone of your own), run it as `DOCGEN_SRC=file lake build RayTracing:docs`.
+# doc-gen4 analyzes the library together with everything it imports (Mathlib, Batteries and Lean's core
+# libraries): about 8,700 modules, one to two hours. Lake runs one analysis per CPU thread; set LEAN_NUM_THREADS
+# to run fewer at once. That limit holds only with the patch: without it, doc-gen4 v4.33.1 runs far more
+# analyses at once than there are threads. Without a git remote named `origin` (a local clone of your own), run
+# it as `DOCGEN_SRC=file lake build RayTracing:docs`.
 #
 # doc-gen4 is pinned to the tag that matches the Lean version in ../lean-toolchain. When Lean is updated,
-# move this tag to the same version and run `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update doc-gen4` here.
+# move this tag to the same version and run `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update doc-gen4` here. The
+# patch is written for v4.33.1; doc-gen4 v4.37.0 and later have the fix, so the patch and its script go then.
 
 name = "docbuild"
 reservoir = false
