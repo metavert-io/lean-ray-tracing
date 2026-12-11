@@ -1,8 +1,8 @@
 # lean-ray-tracing
 
 **Lean 4 libraries for ray tracing and the geometry around it.** Rays and first hits, a pinhole camera and the
-Möller–Trumbore ray–triangle test; mirrors and rotations; plane and spherical drawings; refraction; confocal
-quadrics; discrepancy and Halton points for sampling; illumination; and solid angles, with Girard's theorem and the
+Möller–Trumbore ray–triangle test; mirrors and rotations; graph drawings in the plane and on the sphere; refraction; confocal
+quadrics; discrepancy and Halton points for sampling; illumination of convex bodies; and solid angles, with Girard's theorem and the
 Van Oosterom–Strackee formula. Ten libraries, 18,800 lines, built on [Mathlib](https://github.com/leanprover-community/mathlib4).
 Every proof is checked by the Lean kernel using only the standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`): no `sorry`, no new axioms, no `native_decide`.
