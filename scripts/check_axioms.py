@@ -39,6 +39,12 @@ TARGETS = [
     ("RayTracing.SolidAngle", "SolidAngle.Simplex.minSolidAngle_bounds"),
     ("RayTracing.SolidAngle", "SolidAngle.Simplex.lower_order_attained"),
     ("RayTracing.SolidAngle", "SolidAngle.Simplex.upper_order_attained"),
+    ("RayTracing.PolytopeEuler", "PolytopeEuler.euler"),
+    ("RayTracing.PolytopeEuler", "PolytopeEuler.descartes_polyhedron"),
+    ("RayTracing.PolytopeEuler", "PolytopeEuler.defect_pos"),
+    ("RayTracing.SmoothIllumination", "SmoothIllumination.smooth_illumination_exact"),
+    ("RayTracing.SmoothIllumination", "SmoothIllumination.boltyanski"),
+    ("RayTracing.SmoothIllumination", "SmoothIllumination.coveredBy_iff_illuminated"),
 ]
 
 
@@ -99,7 +105,7 @@ def main():
     for module in modules:
         theorems = [t for m, t in targets if m == module]
         for theorem, ok, detail in check_module(module, theorems):
-            print(f"{'ok  ' if ok else 'FAIL'} {module:28} {theorem:42} {detail}", flush=True)
+            print(f"{'ok  ' if ok else 'FAIL'} {module:30} {theorem:46} {detail}", flush=True)
             failed += not ok
     print(f"\n{len(targets) - failed} of {len(targets)} targets use only propext, Classical.choice, Quot.sound.")
     return 1 if failed else 0

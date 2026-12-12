@@ -13,12 +13,15 @@ import RayTracing.Discrepancy
 import RayTracing.Halton
 import RayTracing.Illumination
 import RayTracing.SolidAngle
+import RayTracing.PolytopeEuler
+import RayTracing.SmoothIllumination
 
 /-!
 # lean-ray-tracing
 
-Lean 4 libraries for ray tracing and the geometry around it. Importing `RayTracing` imports all ten
-modules; each one imports only `Mathlib` and can also be imported (or copied) on its own.
+Lean 4 libraries for ray tracing and the geometry around it. Importing `RayTracing` imports all
+twelve modules. Each one can also be imported (or copied) on its own: each imports only `Mathlib`,
+except `RayTracing.SmoothIllumination`, which builds on `RayTracing.Illumination` and imports it.
 
 * `RayTracing.Rays` (namespace `Rays`): rays and first hits on closed sets, visibility, ray–plane
   intersection, direction caps of planar pieces, a pinhole camera, a light inside a surface lights
@@ -50,8 +53,19 @@ modules; each one imports only `Mathlib` and can also be imported (or copied) on
   theorem (`SolidAngle.girard`), the Van Oosterom–Strackee formula for the solid angle of a triangle
   (`SolidAngle.van_oosterom_strackee`), and sharp bounds for the vertex solid angles of a simplex in
   every dimension (`SolidAngle.Simplex.minSolidAngle_bounds`).
+* `RayTracing.PolytopeEuler` (namespace `PolytopeEuler`): convex polyhedra in `ℝ³` as convex hulls
+  of finite point sets, Euler's formula `V − E + F = 2` by a sweep (`PolytopeEuler.euler`), the
+  angle sum of a convex polygon, Descartes' theorem on angular defects
+  (`PolytopeEuler.descartes_polyhedron`), positive defects, and convex deltahedra.
+* `RayTracing.SmoothIllumination` (namespace `SmoothIllumination`): outer normals and the
+  normal-cone criterion for illumination in every dimension, Hadwiger's and Boltyanski's theorems
+  on bodies with no or few singular boundary points (`SmoothIllumination.boltyanski`), the lower
+  bound `n + 1`, and Boltyanski's equivalence of covering and illumination
+  (`SmoothIllumination.coveredBy_iff_illuminated`).
 
 Helper namespaces named `CodexW<digits>` hold lemmas that worker agents added while the proofs were
 written. Module docstrings sometimes name files of Following the Light
-(https://github.com/metavert-io/following-the-light), where these libraries were first published.
+(https://github.com/metavert-io/following-the-light), where the first ten of these libraries were
+first published; `RayTracing.PolytopeEuler` and `RayTracing.SmoothIllumination` are first published
+here.
 -/

@@ -18,8 +18,10 @@ written by another Left to Solve contributor and is licensed under the Apache Li
 
 Origin
 ------
-The ten libraries were first published in Following the Light
-(https://github.com/metavert-io/following-the-light, doi:10.5281/zenodo.24730791). The definitions
+The ten libraries of release 1.0.0 were first published in Following the Light
+(https://github.com/metavert-io/following-the-light, doi:10.5281/zenodo.24730791);
+RayTracing/PolytopeEuler.lean and RayTracing/SmoothIllumination.lean, added in release 1.1.0, are
+first published here. The definitions
 in namespace `OMA.S_mo_35017` in RayTracing/ConfocalQuadrics.lean come from the formal statement of
 MathOverflow question 35017 that was written for that work; it was also contributed to Left to
 Solve, where it is available under the Apache License, Version 2.0.

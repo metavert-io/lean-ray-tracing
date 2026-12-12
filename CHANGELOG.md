@@ -3,7 +3,26 @@
 Notable changes to lean-ray-tracing. Version numbers follow [semantic versioning](https://semver.org/): renaming a
 public declaration or changing its statement means a new major version.
 
-## Unreleased
+## 1.1.0 (2026-12-12)
+
+Two new libraries, still for Lean `v4.33.1` and Mathlib `v4.33.1`. Every declaration of 1.0.0 is unchanged.
+
+### Added
+
+- `RayTracing.PolytopeEuler`: convex polyhedra in `ℝ³` as convex hulls of finite point sets; Euler's formula
+  `V − E + F = 2` by a sweep with a generic linear functional (`euler`, `euler_finset`), `E ≤ 3V − 6` (`edges_le`),
+  the angle sum of a convex polygon (`angle_sum`), Descartes' theorem on angular defects (`descartes`,
+  `descartes_polyhedron`), positive defects (`defect_pos`), convex deltahedra (`deltahedron_facets_le`) and the
+  frustum of MathOverflow 376267 (`frus_visible`). It was built for that problem on Left to Solve and is not part of
+  Following the Light.
+- `RayTracing.SmoothIllumination`: outer normals and the normal-cone criterion for illumination (`illuminates_iff`);
+  Hadwiger's and Boltyanski's theorems in every dimension: smooth bodies, and bodies with at most `n` singular
+  boundary points, are illuminated by `n + 1` directions (`smooth_illuminated`, `boltyanski`), bodies with `m`
+  singular points by `n + 1 + (m − n)` (`exists_illuminating_finset_le`), and no convex body by `n`
+  (`not_illuminated_of_le`); Boltyanski's equivalence of covering and illumination (`coveredBy_iff_illuminated`), and
+  the same counts as covers by smaller homothets. It imports `RayTracing.Illumination` for `CoveredBy`,
+  `Illuminates` and `coveredBy_of_illuminates`, the first module of this library that imports another one.
+- Six targets in `scripts/check_axioms.py`, 23 in all.
 
 ### Fixed
 
@@ -18,6 +37,7 @@ public declaration or changing its statement means a new major version.
   Lean link to the official Mathlib documentation. `scripts/prune_docs.py` writes this site to a folder of its own
   and leaves doc-gen4's output as it is; its tests run with `python3 -I scripts/tests/test_prune_docs.py`.
 - The site is published from `main`, and republished after each release by running the docs workflow on `main`.
+- `scripts/check_axioms.py` prints wider columns, for the longer module and theorem names.
 
 ## 1.0.0 (2026-12-09)
 

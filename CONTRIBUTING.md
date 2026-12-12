@@ -18,7 +18,7 @@ lake env lean examples/Quickstart.lean
 python3 scripts/check_axioms.py
 ```
 
-`lake exe cache get` downloads Mathlib's prebuilt files (once). `lake build` builds the ten libraries and
+`lake exe cache get` downloads Mathlib's prebuilt files (once). `lake build` builds the twelve libraries and
 `RayTracing.lean`; it must end with `Build completed successfully`. The `grep` line must print `ok: no sorry`, the
 example must compile, and `check_axioms.py` must report that every target uses only `propext`, `Classical.choice`
 and `Quot.sound`. Continuous integration ([.github/workflows/build.yml](.github/workflows/build.yml)) runs the same
@@ -36,8 +36,9 @@ tests: `python3 -I scripts/tests/test_prune_docs.py`.
   [scripts/check_axioms.py](scripts/check_axioms.py).
 - **One import.** Each file in `RayTracing/` imports only `Mathlib`, so that it can be imported or copied on its own,
   and keeps its five-line header with the licence and the citation. If two files need the same helper, each keeps
-  its own copy, in its own namespace. A new library gets a file in `RayTracing/`, a line in `RayTracing.lean`, a root
-  in `lakefile.toml` and a row in the README's table.
+  its own copy, in its own namespace. The one exception is `SmoothIllumination.lean`, which imports
+  `RayTracing.Illumination` to build on its released definitions instead of repeating them. A new library gets a file
+  in `RayTracing/`, a line in `RayTracing.lean`, a root in `lakefile.toml` and a row in the README's table.
 - **Names.** Public names are other people's API: renaming a declaration or changing its statement breaks their
   proofs. Say so in the pull request, so that it can go into a new major version.
 - **Versions.** Lean `v4.33.1` and Mathlib `v4.33.1` (`lean-toolchain`, `lake-manifest.json`). A move to newer
