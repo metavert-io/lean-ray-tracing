@@ -4,8 +4,8 @@
 # the libraries were written and checked with. lake-manifest.json locks every dependency.
 
 name = "lean_ray_tracing"
-version = "1.0.0"
-description = "Lean 4 libraries for ray tracing and geometry: rays and first hits, refraction, rigid motions, plane and spherical drawings, confocal quadrics, discrepancy and Halton points, illumination, solid angles."
+version = "1.1.0"
+description = "Lean 4 libraries for ray tracing and geometry: rays and first hits, refraction, rigid motions, plane and spherical drawings, confocal quadrics, discrepancy and Halton points, illumination of convex bodies, solid angles, Euler's and Descartes' theorems for convex polyhedra."
 keywords = [
   "math",
   "geometry",
@@ -16,6 +16,8 @@ keywords = [
   "discrepancy",
   "quasi-monte-carlo",
   "solid-angle",
+  "illumination",
+  "convex-polyhedra",
   "formal-verification",
 ]
 homepage = "https://metavert-io.github.io/lean-ray-tracing/"

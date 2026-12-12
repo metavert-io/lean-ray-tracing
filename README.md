@@ -2,10 +2,11 @@
 
 **Lean 4 libraries for ray tracing and the geometry around it.** Rays and first hits, a pinhole camera and the
 Möller–Trumbore ray–triangle test; mirrors and rotations; graph drawings in the plane and on the sphere; refraction; confocal
-quadrics; discrepancy and Halton points for sampling; illumination of convex bodies; and solid angles, with Girard's theorem and the
-Van Oosterom–Strackee formula. Ten libraries, 18,800 lines, built on [Mathlib](https://github.com/leanprover-community/mathlib4).
-Every proof is checked by the Lean kernel using only the standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`): no `sorry`, no new axioms, no `native_decide`.
+quadrics; discrepancy and Halton points for sampling; illumination of convex bodies, with Levi's theorem in the plane and
+Hadwiger's and Boltyanski's theorems in every dimension; solid angles, with Girard's theorem and the Van Oosterom–Strackee
+formula; and convex polyhedra, with Euler's and Descartes' theorems. Twelve libraries, 23,945 lines, built on
+[Mathlib](https://github.com/leanprover-community/mathlib4). Every proof is checked by the Lean kernel using only the
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`): no `sorry`, no new axioms, no `native_decide`.
 
 [![build](https://github.com/metavert-io/lean-ray-tracing/actions/workflows/build.yml/badge.svg)](https://github.com/metavert-io/lean-ray-tracing/actions/workflows/build.yml)
 [![API docs](https://img.shields.io/badge/API%20docs-doc--gen4-blue.svg)](https://metavert-io.github.io/lean-ray-tracing/)
@@ -13,9 +14,10 @@ Every proof is checked by the Lean kernel using only the standard axioms (`prope
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028347.svg)](https://doi.org/10.5281/zenodo.25028347)
 
-The libraries were written for [Following the Light](https://github.com/metavert-io/following-the-light), a set of
-machine-checked answers to ray-tracing and 3D-geometry questions from MathOverflow, and are published here as a
-library of their own so that other Lean projects can depend on them.
+Ten of the libraries were written for [Following the Light](https://github.com/metavert-io/following-the-light), a set
+of machine-checked answers to ray-tracing and 3D-geometry questions from MathOverflow; the other two, PolytopeEuler and
+SmoothIllumination, were added in release 1.1.0 (see [How the libraries were used](#how-the-libraries-were-used)). They
+are published here as a library of their own so that other Lean projects can depend on them.
 
 ## Contents
 
@@ -46,8 +48,10 @@ library of their own so that other Lean projects can depend on them.
 | [**Halton**](RayTracing/Halton.lean)<br>954 lines | The radical inverse; `b`-adic boxes and residue classes; the Chinese remainder theorem in residue form; Halton's discrepancy theorem for Halton and Hammersley point sets<br>**Headline results:** `floor_radInv_eq_iff`, `card_elementary_box`, `box_error`, `halton_discrepancy` |
 | [**Illumination**](RayTracing/Illumination.lean)<br>1,104 lines | Illumination by directions gives a cover by smaller homothets (any dimension); parallelepipeds need exactly `2ⁿ`; outer normal angles, normal arcs and gap angles in the plane; Levi's theorem<br>**Headline results:** `coveredBy_of_illuminates`, `parallelepiped_coveredBy`, `normal_arc`, `exists_normal_of_not_illuminates`, `levi`, `levi_full` |
 | [**SolidAngle**](RayTracing/SolidAngle.lean)<br>3,417 lines | Solid angles with Mathlib's sphere measure: rotation invariance; lunes; Girard's theorem; the Van Oosterom–Strackee formula for the solid angle of a triangle; the minimum vertex solid angle of a `d`-simplex against `r/R`, both bounds and the sharpness of both exponents<br>**Headline results:** `toSphere_isometry_invariant`, `toSphere_lune`, `girard`, `van_oosterom_strackee`, `octant_triangle`, `minSolidAngle_bounds`, `lower_exponent_sharp`, `upper_exponent_sharp` |
+| [**PolytopeEuler**](RayTracing/PolytopeEuler.lean)<br>4,417 lines | Convex polyhedra in `ℝ³` as convex hulls of finite point sets, without the Jordan curve theorem: exposed faces, polygons and vertex figures; Euler's formula `V − E + F = 2` by a sweep with a generic linear functional; `E ≤ 3V − 6` and `F ≤ 2V − 4`; the angle sum of a convex polygon; Descartes' theorem on angular defects; positive defects (Euclid XI.21); convex deltahedra have at most 20 faces; the frustum of MathOverflow 376267. Added in 1.1.0<br>**Headline results:** `euler`, `euler_finset`, `edges_le`, `angle_sum`, `descartes_polyhedron`, `defect_pos`, `deltahedron_facets_le`, `frus_visible` |
+| [**SmoothIllumination**](RayTracing/SmoothIllumination.lean)<br>728 lines | Outer normals and the normal-cone criterion for illumination, in any dimension; smooth convex bodies (Hadwiger) and bodies with at most `n` singular boundary points (Boltyanski) are illuminated by `n + 1` directions, bodies with `m` singular points by `n + 1 + (m − n)`, and no convex body by `n`; Boltyanski's equivalence of covering and illumination. Builds on Illumination, which it imports. Added in 1.1.0<br>**Headline results:** `exists_outerNormal`, `illuminates_iff`, `smooth_illumination_exact`, `boltyanski`, `exists_illuminating_finset_le`, `illuminated_of_encard_le_two_pow_sub_two`, `coveredBy_iff_illuminated`, `smooth_covering_exact` |
 
-Import a module as `RayTracing.<Module>` (for example `import RayTracing.Rays`), or all ten with `import RayTracing`.
+Import a module as `RayTracing.<Module>` (for example `import RayTracing.Rays`), or all twelve with `import RayTracing`.
 Each module's results are in the namespace of the same name, except `RayTracing.ConfocalQuadrics` (`Sol35017`);
 `RayTracing.SolidAngle` also has `SolidAngle.Simplex`. Line counts include each file's five-line header. Every file
 starts with a module docstring that lists what it proves and how; the [API documentation](#api-documentation) shows
@@ -74,6 +78,14 @@ every declaration. Some highlights:
 - **SolidAngle.** Lunes measure `2(π − angle)`; Girard's theorem; `Ω = 2 arg(D + i |det(a, b, c)|)` for the solid
   angle of a triangle; and for every `d`-simplex `c_d ρ^(d−1) ≤ σ_min ≤ d² 2^(d−1) √ρ` with `ρ = r/R`, where
   neither exponent can be improved.
+- **PolytopeEuler.** Euler's formula `V − E + F = 2` for every convex polyhedron in `ℝ³`, the convex hull of finitely
+  many points with nonempty interior, by a sweep with a generic linear functional that counts each edge and facet at
+  its highest vertex: no Jordan curve theorem and no spherical geometry. With the angle sum `(k − 2)π` of a convex
+  `k`-gon it gives Descartes' theorem: the angular defects add up to `4π`, and each is positive.
+- **SmoothIllumination.** A direction illuminates a point of a convex body exactly when it makes an obtuse angle with
+  every nonzero outer normal there. From this, in every dimension `n`: smooth convex bodies are illuminated by `n + 1`
+  directions (Hadwiger), and so are bodies with at most `n` singular boundary points (Boltyanski); `2ⁿ − 1` directions
+  suffice when there are at most `2ⁿ − 2` singular points; and no convex body is illuminated by `n` directions.
 
 ## Using it from your project
 
@@ -83,14 +95,14 @@ Add the library to your Lake project. In `lakefile.toml`:
 [[require]]
 name = "lean_ray_tracing"
 git = "https://github.com/metavert-io/lean-ray-tracing"
-rev = "v1.0.0"
+rev = "v1.1.0"
 ```
 
 or, in `lakefile.lean`:
 
 ```lean
 require lean_ray_tracing from git
-  "https://github.com/metavert-io/lean-ray-tracing" @ "v1.0.0"
+  "https://github.com/metavert-io/lean-ray-tracing" @ "v1.1.0"
 ```
 
 Then fetch it and Mathlib's prebuilt files, and build:
@@ -104,23 +116,24 @@ lake build
 Import everything, or only the libraries you need:
 
 ```lean
-import RayTracing               -- all ten libraries
+import RayTracing               -- all twelve libraries
 import RayTracing.Rays          -- one library: rays, first hits, Möller–Trumbore
 import RayTracing.SolidAngle    -- one library: lunes, Girard, Van Oosterom–Strackee, simplices
 ```
 
 The modules are `RayTracing.Rays`, `RayTracing.RigidMotions`, `RayTracing.PlanarGraphs`,
 `RayTracing.SphereGeometry`, `RayTracing.Refraction`, `RayTracing.ConfocalQuadrics`, `RayTracing.Discrepancy`,
-`RayTracing.Halton`, `RayTracing.Illumination` and `RayTracing.SolidAngle`. Each imports only Mathlib, so importing
-one does not pull in the others.
+`RayTracing.Halton`, `RayTracing.Illumination`, `RayTracing.SolidAngle`, `RayTracing.PolytopeEuler` and
+`RayTracing.SmoothIllumination`. Each imports only Mathlib, so importing one does not pull in the others, except
+`RayTracing.SmoothIllumination`, which builds on `RayTracing.Illumination` and imports it.
 
-**Versions.** Release 1.0.0 is built and checked with Lean `v4.33.1` and Mathlib `v4.33.1` (commit
+**Versions.** Release 1.1.0 is built and checked with Lean `v4.33.1` and Mathlib `v4.33.1` (commit
 [`0df444a360eaa60ab8c11dca51a86af692955474`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)),
 locked with all of Mathlib's dependencies in [lake-manifest.json](lake-manifest.json). Your project should use the
 same: `leanprover/lean4:v4.33.1` in its `lean-toolchain`, and `rev = "v4.33.1"` if it requires Mathlib itself. A
 workspace has one copy of each package and your own requirement takes precedence, so with another Mathlib these
 files may need small fixes. Each file can also be copied into a project on its own (keep its header, which carries
-the licence and the citation).
+the licence and the citation); SmoothIllumination needs Illumination beside it.
 
 ## A first example
 
@@ -171,7 +184,7 @@ python3 -m http.server -d .lake/build/site
 
 doc-gen4 documents everything the library imports, so besides Lean's core libraries this analyzes about 8,700
 modules of Mathlib and its dependencies: expect about two hours on four CPU threads, and a site of 1.3 GB, more than
-GitHub Pages hosts. [scripts/prune_docs.py](scripts/prune_docs.py) copies this library's pages (about 4 MB) to
+GitHub Pages hosts. [scripts/prune_docs.py](scripts/prune_docs.py) copies this library's pages (about 5 MB) to
 `.lake/build/site` and links the rest to the Mathlib documentation; it leaves doc-gen4's site as it is, so it can
 run again after the next build. Lake runs one analysis per CPU thread;
 `LEAN_NUM_THREADS=2 lake build RayTracing:docs` limits it to two. The patch makes that limit hold: doc-gen4 v4.33.1
@@ -188,26 +201,26 @@ disk for Mathlib, and Python 3 for the axiom check.
 git clone https://github.com/metavert-io/lean-ray-tracing
 cd lean-ray-tracing
 lake exe cache get                      # prebuilt Mathlib for the pinned commit
-lake build 2>&1 | tee build.log         # the ten libraries and RayTracing.lean
+lake build 2>&1 | tee build.log         # the twelve libraries and RayTracing.lean
 grep -E "declaration uses .sorry." build.log || echo "ok: no sorry"
 lake env lean examples/Quickstart.lean  # the example
 python3 scripts/check_axioms.py         # axioms of the headline theorems
 ```
 
-`lake build +RayTracing.Rays` builds one module. With Mathlib's cache, the ten modules build in about five minutes
+`lake build +RayTracing.Rays` builds one module. With Mathlib's cache, the twelve modules build in about six minutes
 one after another (15–55 seconds each, SolidAngle the slowest; each Lean process takes up to about 6.5 GB of
 memory, most of it Mathlib's files mapped into memory). [`scripts/check_axioms.py`](scripts/check_axioms.py) imports each module and runs
-`#print axioms` on 17 headline theorems; each must report a subset of `[propext, Classical.choice, Quot.sound]`:
+`#print axioms` on 23 headline theorems; each must report a subset of `[propext, Classical.choice, Quot.sound]`:
 
 ```
-ok   RayTracing.SolidAngle        SolidAngle.girard                          [propext, Classical.choice, Quot.sound]
+ok   RayTracing.SolidAngle          SolidAngle.girard                              [propext, Classical.choice, Quot.sound]
 ```
 
 [The build workflow](.github/workflows/build.yml) runs the same steps on every push and pull request.
 
 ## How the libraries were used
 
-The libraries were built, as they were needed, for the proofs in
+The first ten libraries were built, as they were needed, for the proofs in
 [Following the Light](https://github.com/metavert-io/following-the-light), which answers questions from MathOverflow
 with Lean proofs merged into [Left to Solve](https://lefttosolve.com) on 1 December 2026. A merged proof had to be a
 single file, so each proof contains copies of the parts it needs rather than importing a library; the libraries are
@@ -223,6 +236,13 @@ the reusable versions.
 | [Illumination conjecture, first step](https://github.com/metavert-io/following-the-light/blob/main/docs/wpc-illumination-conjecture.md) | Levi's planar theorem, the case `n = 2` of the Levi–Hadwiger covering conjecture | Illumination |
 
 The write-ups linked in the first column explain each proof and the role of each library.
+
+PolytopeEuler and SmoothIllumination, added in release 1.1.0, are not used in Following the Light. PolytopeEuler was
+built for MathOverflow 376267 ([mo-376267](https://lefttosolve.com/p/mo-376267) on Left to Solve), whose merged proof
+contains the finite-set form of Euler's formula and the frustum example; the Lean proofs of Descartes' theorem, the
+polygon angle sum, the positive defects and the deltahedron bounds are first published here. SmoothIllumination was
+built for the [illumination conjecture](https://lefttosolve.com/p/wpc-illumination-conjecture) on Left to Solve in
+dimension three and higher, for convex bodies with few singular boundary points.
 
 ## Prior art and credit
 
@@ -271,17 +291,39 @@ google-deepmind/formal-papers) without finding one.
   for the solid angles of a tetrahedron. The simplex bounds are Liu and Joe's for `d = 3` (BIT 34, 1994); M. W.
   Licht ([arXiv:2610.05883](https://arxiv.org/abs/2610.05883)) compares the minimum solid angle with the fullness
   `V/δ^d` in every dimension. We found no other formalization of these bounds.
+- **PolytopeEuler.** Euler's formula is not new in proof assistants: HOL Light and Isabelle have it, and so does a
+  Lean 4 development, [eulers-gem](https://github.com/tangentproofs/eulers-gem) (Euler–Poincaré in every dimension);
+  the proof here is a sweep with a generic linear functional. Descartes' theorem on the total angular defect and
+  Euclid's XI.21 are classical. We found no other formalization of Descartes' theorem for the angles of actual
+  polyhedra in any proof assistant (Lean, Isabelle, HOL Light, Coq; searched in December 2026); the Lean statements
+  under its name that we found are counting identities that assume Euler's formula and measure angles in multiples
+  of π.
+- **SmoothIllumination.** Hadwiger's theorem (smooth bodies) and Boltyanski's theorem (at most `n` singular boundary
+  points) are stated as Theorems 1 and 2 of A. Kharazishvili, "Acute triangles in the context of the illumination
+  problem", Ann. Sofia Univ. Fac. Math. Inf. 103 (2016) 39–44, who cites V. G. Boltyanskii and I. Ts. Gokhberg,
+  *Theorems and Problems of Combinatorial Geometry* (Nauka, Moscow, 1965). Searching Lean code (Mathlib, LeanPool,
+  TauCeti, google-deepmind/formal-papers, facebookresearch/atlas-lean and the Lean files of
+  [arXiv:2611.32334](https://arxiv.org/abs/2611.32334)), Isabelle's AFP, HOL Light and Rocq on 12 December 2026, we
+  found no other formalization of these two theorems, of the normal-cone criterion for illumination, or of the counts
+  for bodies with finitely many singular points. Not new: Boltyanski's equivalence of covering and illumination, which
+  facebookresearch/atlas-lean (`ConvexCovering.directionalHomothetFormulationsEquivalent`) and
+  google-deepmind/formal-papers (`Convex.boltyanski_martini_soltan_tfae`, with point sources) prove in every
+  dimension and arXiv:2611.32334's Lean files in `ℝ³`; and the lower bound `n + 1`, which formal-papers proves in
+  covering form (`Convex.finrank_add_one_le_interiorCoveringNumber`). The versions here were written independently.
+  The supporting-hyperplane step (`exists_outerNormal`) is classical and follows from Mathlib's geometric
+  Hahn–Banach theorem.
 
-More detail on each result, with the questions' own credits, is in the write-ups of
-[Following the Light](https://github.com/metavert-io/following-the-light#overview).
+More detail on the results of the first ten libraries, with the questions' own credits, is in the write-ups of
+[Following the Light](https://github.com/metavert-io/following-the-light#overview); for PolytopeEuler and
+SmoothIllumination, in their module docstrings.
 
 ## Notes and limitations
 
 - **Pinned versions.** The libraries track no Mathlib release other than `v4.33.1`. Ports to newer versions are
   welcome (see [Contributing](#contributing)).
-- **Self-contained files.** Each file imports only Mathlib, so a few small helpers exist in more than one file,
-  each in its own namespace (for example `Rays.E3` and `Refraction.E3`, both `EuclideanSpace ℝ (Fin 3)`). All ten
-  can be imported together.
+- **Self-contained files.** Each file imports only Mathlib, except SmoothIllumination, which imports Illumination;
+  so a few small helpers exist in more than one file, each in its own namespace (for example `Rays.E3`,
+  `Refraction.E3` and `PolytopeEuler.E3`, all `EuclideanSpace ℝ (Fin 3)`). All twelve can be imported together.
 - **Names.** Declarations follow Mathlib's naming style only roughly. Helper namespaces named `CodexW<digits>`
   hold lemmas that worker agents added while the proofs were written (see [How this was made](#how-this-was-made)).
   ConfocalQuadrics keeps the namespace `Sol35017` for its proofs and `OMA.S_mo_35017` for the definitions it shares
@@ -296,10 +338,10 @@ More detail on each result, with the questions' own credits, is in the write-ups
 ## How this was made
 
 The libraries were written by an AI agent pipeline (Claude Code, with OpenAI's Codex and Google's Gemini as
-reviewers) under the direction of Jon Radoff, while proving the problems of Following the Light, in November and
-December 2026. Codex workers filled proof gaps, which is where the `CodexW…` namespaces come from. The
-Lean kernel is the judge: every theorem here compiles against Mathlib with only the standard axioms, which CI checks
-again on every change.
+reviewers) under the direction of Jon Radoff, while proving the problems of Following the Light and related problems
+of Left to Solve, in November and December 2026. Codex workers filled proof gaps, which is where the `CodexW…`
+namespaces come from. The Lean kernel is the judge: every theorem here compiles against Mathlib with only the
+standard axioms, which CI checks again on every change.
 
 ## Citation
 
@@ -311,14 +353,14 @@ If you use these libraries, please cite them (the same data is in [CITATION.cff]
   title     = {lean-ray-tracing: Lean 4 libraries for ray tracing and geometry},
   year      = {2026},
   month     = dec,
-  version   = {1.0.0},
+  version   = {1.1.0},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25028347},
   url       = {https://github.com/metavert-io/lean-ray-tracing}
 }
 ```
 
-The libraries were first published in Jon Radoff, *Following the Light* (2026),
+Ten of the libraries were first published in Jon Radoff, *Following the Light* (2026),
 [doi:10.5281/zenodo.24730791](https://doi.org/10.5281/zenodo.24730791), which you can cite for the proofs that use
 them.
 
