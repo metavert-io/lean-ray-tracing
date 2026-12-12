@@ -33,8 +33,9 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.33.1"
 
-# One library. `import RayTracing` imports all ten modules; each module is also a root of its own, so
-# `import RayTracing.Rays` (or any other one) imports a single toolkit. Every module imports Mathlib only.
+# One library. `import RayTracing` imports all twelve modules; each module is also a root of its own, so
+# `import RayTracing.Rays` (or any other one) imports a single toolkit. Every module imports Mathlib only,
+# except RayTracing.SmoothIllumination, which also imports RayTracing.Illumination.
 [[lean_lib]]
 name = "RayTracing"
 roots = [
@@ -49,4 +50,6 @@ roots = [
   "RayTracing.Halton",
   "RayTracing.Illumination",
   "RayTracing.SolidAngle",
+  "RayTracing.PolytopeEuler",
+  "RayTracing.SmoothIllumination",
 ]
